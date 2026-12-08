@@ -34,11 +34,39 @@ plain local HTML file can reliably reach (plain HTTP, no pairing/cert):
 2. It defaults to `192.168.18.10`. If your TV is elsewhere, click **Descubrir TV** or type the IP.
 3. Control away.
 
-Must be run as a local file (`file://`). It talks to the TV over plain HTTP on
-your LAN, which an HTTPS-hosted page cannot do (mixed-content). Commands are
-sent as "simple" `POST text/plain` requests to avoid a CORS preflight the TV
-rejects; reads are plain `GET`s. The API already returns
+Commands are sent as "simple" `POST text/plain` requests to avoid a CORS
+preflight the TV rejects; reads are plain `GET`s. The API already returns
 `Access-Control-Allow-Origin: *`.
+
+### Where it works
+
+The TV only speaks plain HTTP on the LAN, so an **HTTPS** page (GitHub Pages)
+needs the browser to allow HTTPS → `http://<private-ip>`:
+
+| Page served from | Android / desktop Chrome, Edge | iPhone / iPad (any browser) | Firefox |
+|---|---|---|---|
+| `https://` (GitHub Pages) | ✅ after granting *Local network access* | ⛔ blocked | ⛔ blocked |
+| `http://` on your LAN, or `file://` | ✅ | ✅ | ✅ |
+
+Chrome implements [Local Network Access](https://developer.chrome.com/blog/local-network-access),
+so the page asks for the permission and the request goes through. On iOS every
+browser (Safari, Chrome, Firefox, Edge…) is WebKit, which has no such
+permission and blocks the request as mixed content **before it leaves the
+phone**. The iOS *Settings → Privacy → Local Network* toggle does not change
+this: it governs native apps, not mixed content inside a web page. No change
+to this page can work around it while it is served over HTTPS.
+
+### iPhone / iPad
+
+Load the remote from an `http://` address instead:
+
+1. On any computer on the same Wi-Fi, in this folder:
+   `python3 -m http.server 8000`
+2. On the iPhone open `http://<computer-ip>:8000/` and, optionally,
+   *Share → Add to Home Screen*.
+
+Any always-on LAN device (Raspberry Pi, NAS, router with a web server) can
+host `index.html` the same way, so the computer doesn't need to stay on.
 
 ## API reference
 

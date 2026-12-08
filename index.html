@@ -277,6 +277,13 @@ function drv(){ return DRIVERS[$('brand').value]; }
 // Browsers without LNA ignore the extra option.
 function lan(url, opts){ return fetch(url, {...opts, targetAddressSpace:'local'}); }
 
+// iOS/iPadOS: every browser there (Safari, Chrome, Firefox…) is WebKit, which
+// has no Local Network Access and hard-blocks HTTPS→http://<private-ip> as mixed
+// content. iOS's own "Local Network" toggle doesn't lift that block.
+const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let lnaState = undefined; // last lanPermission() result
+
 // LNA permission state: 'granted' | 'prompt' | 'denied' | null (unsupported / not HTTPS)
 async function lanPermission(){
   if(location.protocol !== 'https:') return null;
@@ -284,7 +291,7 @@ async function lanPermission(){
   catch(e){ return null; }
 }
 async function updateLanButton(){
-  const st = await lanPermission();
+  const st = lnaState = await lanPermission();
   const b = $('lnabtn');
   b.classList.toggle('hide', st === null || st === 'granted');
   b.textContent = st === 'denied'
@@ -325,14 +332,25 @@ function setBanner(state, msg, detail){
   $('banner').className = 'banner b-' + state;
   $('banner').innerHTML = msg + (detail ? ` <small>${detail}</small>` : '');
 }
+// HTTPS page in a browser that can never reach a plain-HTTP LAN device.
+function blockedBrowser(){
+  return location.protocol === 'https:' && (IS_IOS || lnaState === null);
+}
 function reason(){
+  if(blockedBrowser())
+    return (IS_IOS ? 'iOS (Safari, Chrome y cualquier navegador usan WebKit)' : 'Este navegador')
+      + ' bloquea que una página HTTPS hable con la TV por HTTP; el permiso "Red local" no lo evita. '
+      + 'Abre el control desde una dirección <b>http://</b> en tu red (ver README → iPhone / iPad).';
   if(location.protocol === 'https:')
     return 'acepta el permiso de "red local" en Chrome (candado → Configuración del sitio), o la TV está apagada / fuera de la WiFi.';
   return 'TV no responde: en standby (apagada) o fuera de la WiFi.';
 }
 function markOffline(){
   setDot('off');
-  setBanner('off', location.protocol==='https:' ? 'TV no alcanzable (¿permiso de red local?)' : 'TV no alcanzable', reason());
+  setBanner('off',
+    blockedBrowser() ? 'Navegador sin acceso a la red local desde HTTPS'
+    : location.protocol==='https:' ? 'TV no alcanzable (¿permiso de red local?)' : 'TV no alcanzable',
+    reason());
   $('foot').textContent = 'sin conexión · ' + new Date().toLocaleTimeString();
 }
 
@@ -465,8 +483,7 @@ async function discover(){
 /* ========================= init ============================= */
 $('brand').addEventListener('change', applyBrand);
 ['ip','api'].forEach(id=>$(id).addEventListener('change', refresh));
-applyBrand();
-updateLanButton();
+updateLanButton().then(applyBrand);
 try{ navigator.permissions.query({name:'local-network-access'})
   .then(p => p.onchange = updateLanButton).catch(()=>{}); }catch(e){}
 setInterval(refresh, 4000);
