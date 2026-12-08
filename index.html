@@ -340,7 +340,7 @@ function reason(){
   if(blockedBrowser())
     return (IS_IOS ? 'iOS (Safari, Chrome y cualquier navegador usan WebKit)' : 'Este navegador')
       + ' bloquea que una página HTTPS hable con la TV por HTTP; el permiso "Red local" no lo evita. '
-      + 'Abre el control desde una dirección <b>http://</b> en tu red (ver README → iPhone / iPad).';
+      + 'Abre el control desde una dirección <b>http://</b> en tu red o usa la app Atajos (ver README → iPhone / iPad).';
   if(location.protocol === 'https:')
     return 'acepta el permiso de "red local" en Chrome (candado → Configuración del sitio), o la TV está apagada / fuera de la WiFi.';
   return 'TV no responde: en standby (apagada) o fuera de la WiFi.';

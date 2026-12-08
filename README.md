@@ -68,6 +68,10 @@ Load the remote from an `http://` address instead:
 Any always-on LAN device (Raspberry Pi, NAS, router with a web server) can
 host `index.html` the same way, so the computer doesn't need to stay on.
 
+Or skip the browser entirely: the iOS **Shortcuts** app is a native app and can
+call the TV over HTTP. Step-by-step guide (Spanish):
+[docs/ios-atajos.md](docs/ios-atajos.md).
+
 ## API reference
 
 Built against JointSpace API v6 (`http://<tv-ip>:1925/6/...`):
