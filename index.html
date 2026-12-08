@@ -78,6 +78,13 @@
   .con b{color:var(--accent)} .con .e{color:var(--warn)}
   .foot{font-size:11px;color:var(--dim);text-align:center;margin-top:4px;font-family:var(--mono)}
   .hide{display:none!important}
+  .sc{display:flex;flex-direction:column;gap:8px}
+  .sc a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;
+    background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--txt)}
+  .sc a:active{border-color:var(--accent)}
+  .sc a span{font-size:12px;color:var(--dim)}
+  .sc a.off{opacity:.4;pointer-events:none}
+  .note{font-size:12.5px;color:var(--dim);line-height:1.45;margin:0 2px 10px}
 </style>
 </head>
 <body>
@@ -85,6 +92,13 @@
 
   <div id="banner" class="banner b-wait">conectando…</div>
   <button class="btn accent hide" id="lnabtn" style="width:100%;margin-bottom:14px" onclick="requestLan()">Permitir acceso a la red local</button>
+
+  <div class="card hide" id="iosShortcuts">
+    <div class="label">Atajos para iPhone / iPad</div>
+    <p class="note">Toca un atajo para instalarlo en la app Atajos. Al instalarlo te preguntará la IP de tu TV
+      (permite el acceso a la <b>red local</b> la primera vez que lo uses).</p>
+    <div class="sc" id="sclist"></div>
+  </div>
 
   <div class="card">
     <div class="cfg">
@@ -293,7 +307,7 @@ async function lanPermission(){
 async function updateLanButton(){
   const st = lnaState = await lanPermission();
   const b = $('lnabtn');
-  b.classList.toggle('hide', st === null || st === 'granted');
+  b.classList.toggle('hide', IS_IOS || st === null || st === 'granted');
   b.textContent = st === 'denied'
     ? 'Red local bloqueada · desbloquéala en candado → Configuración del sitio'
     : 'Permitir acceso a la red local';
@@ -480,10 +494,40 @@ async function discover(){
   }
 }
 
+/* ===================== iOS Shortcuts ======================== */
+// Signed files live in shortcuts/ (see scripts/sign-shortcuts.sh). If you
+// share a shortcut from your iPhone instead, paste its iCloud link in `icloud`.
+const IOS_SHORTCUTS = [
+  {name:'TV Control',       desc:'menú con todas las teclas', icloud:''},
+  {name:'TV Subir volumen', desc:'+2',                        icloud:''},
+  {name:'TV Bajar volumen', desc:'−2',                        icloud:''},
+  {name:'TV Volumen a',     desc:'fija un nivel',             icloud:''},
+  {name:'TV Apagar',        desc:'Standby',                   icloud:''},
+  {name:'TV Silencio',      desc:'Mute',                      icloud:''},
+  {name:'TV Play Pausa',    desc:'⏯',                         icloud:''},
+];
+async function showShortcuts(){
+  if(!IS_IOS) return;
+  $('iosShortcuts').classList.remove('hide');
+  const list = $('sclist');
+  for(const s of IOS_SHORTCUTS){
+    const a = document.createElement('a');
+    a.href = s.icloud || 'shortcuts/' + encodeURIComponent(s.name) + '.shortcut';
+    a.innerHTML = `<b>${s.name}</b><span>${s.desc}</span>`;
+    list.appendChild(a);
+    if(!s.icloud){
+      // not signed / published yet -> grey it out
+      try{ if(!(await fetch(a.href, {method:'HEAD', cache:'no-store'})).ok) throw 0; }
+      catch(e){ a.classList.add('off'); a.querySelector('span').textContent = 'no disponible aún'; }
+    }
+  }
+}
+
 /* ========================= init ============================= */
 $('brand').addEventListener('change', applyBrand);
 ['ip','api'].forEach(id=>$(id).addEventListener('change', refresh));
 updateLanButton().then(applyBrand);
+showShortcuts();
 try{ navigator.permissions.query({name:'local-network-access'})
   .then(p => p.onchange = updateLanButton).catch(()=>{}); }catch(e){}
 setInterval(refresh, 4000);

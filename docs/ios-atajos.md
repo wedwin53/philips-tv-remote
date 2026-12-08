@@ -5,9 +5,29 @@ GitHub Pages (HTTPS). Más detalle en el README, sección *Where it works*. La a
 **Atajos** no tiene esa restricción porque es una app nativa: puede enviar
 peticiones `http://` a la TV directamente.
 
-Esta guía arma los atajos a mano. iOS solo importa atajos firmados por Apple
-desde un Mac, así que no se pueden distribuir como archivo desde este
-repositorio. Cada atajo lleva unos 2 minutos.
+## Instalación con un toque (desde la web)
+
+Abre el control web en el iPhone. Aparece la tarjeta **Atajos para iPhone /
+iPad**: toca un atajo y Atajos lo instala, preguntando la IP de tu TV.
+
+Los archivos los genera `scripts/build-shortcuts.py` en
+`shortcuts/unsigned/`. iOS solo importa atajos **firmados**, y la firma solo
+se puede hacer en un Mac, una única vez:
+
+```sh
+sh scripts/sign-shortcuts.sh   # macOS 12+, con sesión de iCloud
+git add shortcuts/*.shortcut && git commit -m "signed shortcuts" && git push
+```
+
+Mientras no estén firmados, la web los muestra como «no disponible aún».
+
+**Sin Mac:** crea los atajos en el iPhone con la guía de abajo, y en cada uno
+pulsa *Compartir → Copiar enlace de iCloud*. Pega cada enlace en el campo
+`icloud` de `IOS_SHORTCUTS` en `index.html`: la web enlazará ahí.
+
+## Crearlos a mano
+
+Cada atajo lleva unos 2 minutos.
 
 ## Antes de empezar
 
