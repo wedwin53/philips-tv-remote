@@ -1,0 +1,69 @@
+- generic [active] [ref=e1]:
+  - heading "TV Remote · Philips" [level=1] [ref=e2]:
+    - text: TV Remote ·
+    - generic [ref=e4]: Philips
+  - generic [ref=e5]: conectando…
+  - generic [ref=e7]:
+    - combobox [ref=e8]:
+      - option "Philips (JointSpace)" [selected]
+      - option "Roku / TCL-Roku (ECP)"
+      - option "Samsung / LG / Sony…"
+    - textbox [ref=e9]: 192.168.18.10
+    - textbox "API version (Philips)" [ref=e10]: "6"
+    - button "Descubrir" [ref=e11] [cursor=pointer]
+  - generic [ref=e12]:
+    - generic [ref=e13]: Volumen
+    - generic [ref=e14]:
+      - slider [ref=e15]: "0"
+      - generic [ref=e16]: "--"
+    - generic [ref=e17]:
+      - button "Vol −" [ref=e18] [cursor=pointer]
+      - button "⊘ Mute" [ref=e19] [cursor=pointer]
+      - button "Vol +" [ref=e20] [cursor=pointer]
+  - generic [ref=e21]:
+    - generic [ref=e22]: Navegación
+    - generic [ref=e23]:
+      - button "▲" [ref=e24] [cursor=pointer]
+      - button "◀" [ref=e25] [cursor=pointer]
+      - button "OK" [ref=e26] [cursor=pointer]
+      - button "▶" [ref=e27] [cursor=pointer]
+      - button "▼" [ref=e28] [cursor=pointer]
+    - generic [ref=e29]:
+      - button "Atrás" [ref=e30] [cursor=pointer]
+      - button "Home" [ref=e31] [cursor=pointer]
+      - button "Opciones" [ref=e32] [cursor=pointer]
+  - generic [ref=e33]:
+    - generic [ref=e34]: Reproducción
+    - generic [ref=e35]:
+      - button "⏪" [ref=e36] [cursor=pointer]
+      - button "⏯" [ref=e37] [cursor=pointer]
+      - button "⏹" [ref=e38] [cursor=pointer]
+      - button "⏩" [ref=e39] [cursor=pointer]
+  - generic [ref=e40]:
+    - generic [ref=e41]: Canal · Fuente · Encendido
+    - generic [ref=e42]:
+      - button "Canal +" [ref=e43] [cursor=pointer]
+      - button "Fuente" [ref=e44] [cursor=pointer]
+      - button "Canal −" [ref=e45] [cursor=pointer]
+      - button "Ver TV" [ref=e46] [cursor=pointer]
+      - button "Info" [ref=e47] [cursor=pointer]
+      - button "⏻ Power" [ref=e48] [cursor=pointer]
+  - generic [ref=e49]:
+    - generic [ref=e50]: Teclado numérico
+    - generic [ref=e51]:
+      - button "1" [ref=e52] [cursor=pointer]
+      - button "2" [ref=e53] [cursor=pointer]
+      - button "3" [ref=e54] [cursor=pointer]
+      - button "4" [ref=e55] [cursor=pointer]
+      - button "5" [ref=e56] [cursor=pointer]
+      - button "6" [ref=e57] [cursor=pointer]
+      - button "7" [ref=e58] [cursor=pointer]
+      - button "8" [ref=e59] [cursor=pointer]
+      - button "9" [ref=e60] [cursor=pointer]
+      - button "·" [ref=e61] [cursor=pointer]
+      - button "0" [ref=e62] [cursor=pointer]
+      - button "↵" [ref=e63] [cursor=pointer]
+  - generic [ref=e64]:
+    - generic [ref=e65]: Consola
+    - generic [ref=e66]: listo.
+  - generic [ref=e67]: —
